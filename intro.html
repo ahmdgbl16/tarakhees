@@ -1,125 +1,225 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>تطبيق «خريطة التراخيص» — كل تراخيص مشروعك في مكان واحد</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0d2417;color:#eaf5ee;line-height:1.95}
-  .wrap{max-width:820px;margin:0 auto;padding:26px 18px 40px}
-  .hero{text-align:center;padding:30px 16px 8px}
-  .hero .ico{font-size:74px}
-  .hero h1{font-size:42px;margin:8px 0 4px;color:#f3c969;font-weight:900}
-  .hero p{font-size:23px;margin:4px 0;color:#cfe6d6}
-  .card{background:#123322;border:2px solid #c9a227;border-radius:20px;padding:22px 22px 10px;margin:20px 0}
-  .card h2{font-size:30px;color:#f3c969;margin:0 0 10px;font-weight:900}
-  .card li{font-size:22px;margin:7px 0}
-  ul{padding-inline-start:22px;margin:6px 0 14px}
-  .linkbox{background:#0a1a10;border:2px dashed #c9a227;border-radius:16px;padding:16px;text-align:center;margin:20px 0}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#12312a;
+    background:linear-gradient(160deg,#06231b 0%,#0b3d2e 34%,#0e5a3c 62%,#14663f 100%);
+    background-attachment:fixed;min-height:100vh}
+  .wrap{max-width:840px;margin:0 auto;padding:26px 16px 46px;position:relative;z-index:2}
+  /* ===== HERO ===== */
+  .hero{text-align:center;color:#fff;padding:26px 10px 0;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+  .hero .ico{font-size:64px;display:inline-block;animation:floaty 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero h1{font-size:44px;margin:8px 0 4px;line-height:1.25;font-weight:900;
+    background:linear-gradient(92deg,#ffe9a8,#f3c969 45%,#fff2cf 70%,#e8b64c);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 2px 22px rgba(243,201,105,.12)}
+  .hero p{font-size:21.5px;color:#dff5e6;margin:4px 0 0;line-height:1.8}
+  .sun{position:absolute;top:26px;inset-inline-start:34px;width:74px;height:74px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#fff6cf,#ffd968 55%,#f0a832);
+    box-shadow:0 0 44px 12px rgba(255,205,84,.5);animation:sunpulse 5s ease-in-out infinite}
+  @keyframes sunpulse{0%,100%{box-shadow:0 0 40px 10px rgba(255,205,84,.45)}50%{box-shadow:0 0 58px 18px rgba(255,205,84,.65)}}
+  .cloud{position:absolute;color:#ffffff;opacity:.85;animation:drift linear infinite alternate}
+  .cloud.c1{top:20px;inset-inline-end:8%;font-size:44px;animation-duration:26s}
+  .cloud.c2{top:74px;inset-inline-end:34%;font-size:30px;opacity:.6;animation-duration:38s}
+  .cloud.c3{top:44px;inset-inline-start:26%;font-size:26px;opacity:.5;animation-duration:32s}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+  .scene{display:block;width:100%;height:auto;margin-top:10px}
+  .win{animation:twinkle 3.6s ease-in-out infinite}
+  .win.w2{animation-delay:1.2s}.win.w3{animation-delay:2.1s}.win.w4{animation-delay:.6s}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+  /* ===== CARDS ===== */
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,251,246,.94));
+    border-radius:20px;padding:22px 22px 8px;margin:18px 0;position:relative;
+    box-shadow:0 14px 34px rgba(0,0,0,.28);animation:rise .8s ease both;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;right:0;left:0;height:6px;
+    background:linear-gradient(90deg,#159a4c,#2fbf71,#f3c969,#159a4c)}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  .card h2{font-size:27px;margin:4px 0 8px;color:#0b3d2e}
+  .card p{font-size:20.5px;line-height:1.85;margin:6px 0 12px}
+  .card ul{margin:0;padding:0 4px;list-style:none}
+  .card li{font-size:20.5px;line-height:1.75;margin:9px 0;padding-inline-start:2px}
+  .gold{color:#9a7414;font-weight:800}
+  /* ===== LINK BOX ===== */
+  .linkbox{background:linear-gradient(150deg,#07271d,#0d4a33 60%,#0b3d2e);border:2px solid #f3c969;border-radius:20px;
+    padding:20px 16px;text-align:center;margin:20px 0;box-shadow:0 16px 36px rgba(0,0,0,.35);animation:rise .8s ease both}
+  .linkbox .t{font-size:20px;color:#eafaf0;line-height:1.8}
   .linkbox .u{font-size:22px;font-weight:800;direction:ltr;color:#8fd0ff;word-break:break-all;display:inline-block;text-decoration:underline;padding:6px 4px}
-  .linkbox .t{font-size:20px;color:#cfe6d6}
-  footer{text-align:center;color:#f3c969;font-size:21px;font-weight:700;padding:16px 10px 6px;line-height:2}
-  .cta{text-align:center;font-size:24px;font-weight:800;color:#fff;background:#159a4c;border-radius:16px;padding:16px;margin:22px 0}
+  .cta{text-align:center;font-size:24px;font-weight:800;color:#fff;border-radius:16px;padding:16px;margin:22px 0;
+    background:linear-gradient(92deg,#159a4c,#2fbf71,#159a4c);background-size:200% 100%;animation:shine 4s linear infinite;
+    box-shadow:0 12px 28px rgba(0,0,0,.3)}
+  @keyframes shine{from{background-position:0% 0}to{background-position:200% 0}}
+  footer{text-align:center;color:#dff5e6;font-size:18.5px;line-height:2;padding:12px 8px 4px}
+  footer b{color:#f3c969}
   @media (max-height:520px){
     .wrap{padding:12px 14px 24px}
-    .hero{padding:8px 8px 0}
+    .hero{padding-top:10px}
     .hero .ico{font-size:40px}
     .hero h1{font-size:29px;margin:4px 0 2px}
     .hero p{font-size:18px}
+    .sun{width:46px;height:46px;top:12px}
+    .scene{margin-top:2px}
     .card{padding:14px 16px 4px;margin:12px 0}
     .card h2{font-size:23px;margin-bottom:4px}
-    .card li{font-size:18.5px;margin:4px 0}
+    .card li,.card p{font-size:18.5px}
     .cta{font-size:19px;padding:11px;margin:12px 0}
-    .linkbox{padding:10px;margin:12px 0}
+    .linkbox{padding:12px;margin:12px 0}
     .linkbox .u{font-size:18px}
     .linkbox .t{font-size:17px}
     footer{font-size:17px;padding:8px}
   }
   @media (min-width:900px){
     .wrap{max-width:1060px}
-    .hero h1{font-size:38px}
-    .card li{font-size:20.5px}
+    .hero h1{font-size:40px}
+    .card li,.card p{font-size:20.5px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <div class="hero">
-    <div class="ico">🗂️</div>
+    <div class="sun"></div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="cloud c3">☁️</div>
+    <span class="ico">🗂️</span>
     <h1>تطبيق<br>«خريطة التراخيص»</h1>
     <p>من استلام الأرض… إلى تركيب العدادات — كل تراخيص مشروعك في شاشة واحدة</p>
+    <svg class="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <!-- أبراج خلفية -->
+      <g fill="#083026" opacity="0.55">
+        <rect x="30" y="60" width="70" height="150"/><rect x="115" y="30" width="54" height="180"/>
+        <rect x="1010" y="44" width="62" height="166"/><rect x="1086" y="80" width="76" height="130"/>
+        <rect x="520" y="18" width="48" height="192"/>
+      </g>
+      <g fill="#ffd968">
+        <rect class="win" x="46" y="80" width="10" height="12"/><rect class="win w2" x="72" y="110" width="10" height="12"/>
+        <rect class="win w3" x="128" y="52" width="9" height="11"/><rect class="win w4" x="1024" y="66" width="10" height="12"/>
+        <rect class="win w2" x="1044" y="104" width="10" height="12"/><rect class="win w3" x="532" y="44" width="9" height="11"/>
+        <rect class="win w4" x="1104" y="102" width="11" height="12"/>
+      </g>
+      <!-- فيلا -->
+      <g>
+        <rect x="212" y="128" width="196" height="82" rx="4" fill="#f7ead2"/>
+        <polygon points="196,132 310,74 424,132" fill="#8a4b2a"/>
+        <rect x="292" y="164" width="36" height="46" rx="4" fill="#6b3a20"/>
+        <rect class="win" x="230" y="146" width="30" height="26" rx="3" fill="#ffd968"/>
+        <rect class="win w2" x="360" y="146" width="30" height="26" rx="3" fill="#ffd968"/>
+        <rect x="212" y="204" width="196" height="6" fill="#d9c39a"/>
+      </g>
+      <!-- عمارة سكنية -->
+      <g>
+        <rect x="742" y="66" width="128" height="144" rx="4" fill="#dcebe2"/>
+        <rect x="742" y="66" width="128" height="12" fill="#0e5a3c"/>
+        <g fill="#ffd968">
+          <rect class="win w2" x="758" y="90" width="16" height="14"/><rect class="win" x="786" y="90" width="16" height="14"/><rect class="win w3" x="814" y="90" width="16" height="14"/><rect class="win w4" x="842" y="90" width="16" height="14"/>
+          <rect class="win w3" x="758" y="118" width="16" height="14"/><rect class="win w4" x="786" y="118" width="16" height="14"/><rect class="win" x="814" y="118" width="16" height="14"/><rect class="win w2" x="842" y="118" width="16" height="14"/>
+          <rect class="win" x="758" y="146" width="16" height="14"/><rect class="win w3" x="786" y="146" width="16" height="14"/><rect class="win w2" x="814" y="146" width="16" height="14"/><rect class="win w4" x="842" y="146" width="16" height="14"/>
+        </g>
+        <rect x="792" y="176" width="28" height="34" rx="3" fill="#0e5a3c"/>
+      </g>
+      <!-- نخيل ولاند سكيب -->
+      <g stroke="#0a4a30" stroke-width="7" fill="none" stroke-linecap="round">
+        <path d="M470 210 C466 168 462 140 452 116"/>
+        <path d="M452 116 C430 100 408 100 392 110"/><path d="M452 116 C446 94 430 84 412 84"/>
+        <path d="M452 116 C458 92 474 82 494 84"/><path d="M452 116 C474 102 496 104 510 114"/>
+        <path d="M664 210 C668 176 672 152 682 132"/>
+        <path d="M682 132 C662 118 642 118 628 126"/><path d="M682 132 C676 112 662 104 646 104"/>
+        <path d="M682 132 C688 110 702 102 720 104"/><path d="M682 132 C702 120 722 122 734 130"/>
+      </g>
+      <g fill="#127544">
+        <circle cx="150" cy="206" r="20"/><circle cx="186" cy="210" r="14"/><circle cx="912" cy="206" r="20"/>
+        <circle cx="948" cy="210" r="14"/><circle cx="586" cy="208" r="15"/><circle cx="60" cy="210" r="15"/>
+      </g>
+      <!-- الأرض والعشب -->
+      <rect x="0" y="210" width="1200" height="40" fill="#0a4a30"/>
+      <rect x="0" y="210" width="1200" height="7" fill="#2fbf71"/>
+      <g fill="#ffd968" opacity="0.9">
+        <circle cx="250" cy="232" r="2.6"/><circle cx="560" cy="238" r="2.6"/><circle cx="880" cy="230" r="2.6"/><circle cx="1120" cy="236" r="2.6"/>
+      </g>
+    </svg>
   </div>
 
   <div class="card">
-    <h2>🎯 لماذا «خريطة التراخيص»؟</h2>
+    <h2>🌟 لماذا «خريطة التراخيص»؟</h2>
+    <p>لأن تراخيص أي مشروع عقاري رحلة طويلة من عشرات الإجراءات والجهات والمواعيد… وأي بند يضيع أو يتأخر قد يكلّفك شهورًا وغرامات. هذا التطبيق وُلد من خريطة عمل حقيقية لمشروع فعلي، ليحوّل الفوضى إلى خريطة واضحة تمشي عليها خطوة بخطوة حتى آخر عداد يُركَّب.</p>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ خريطة جاهزة كاملة</h2>
     <ul>
-      <li>كم مرة ضاع موعد قسط؟ أو تأخرت معاملة لأن ورقة ناقصة اكتُشفت متأخرًا؟</li>
-      <li>هذا التطبيق وُلد من خريطة عمل حقيقية لقطاع التراخيص، ليحوّل الفوضى إلى خريطة واضحة: كل قائمة، وكل بند، وكل خطوة… أمام عينيك.</li>
+      <li>١٣ قائمة رئيسية و١٢٣ بندًا مرتبة كما تحدث على أرض الواقع: استلام الأرض، الأقساط الخمسة، الرخصة، الحفر، المياه، الرووف، المصعد، المطابقة، تركيب العدادات.</li>
+      <li>بنود فرعية حتى ثلاثة مستويات داخل كل بند رئيسي.</li>
+      <li>حزمة قوائم مقترحة تضيف ٩ قوائم و٤٤ بندًا بضغطة واحدة (الكهرباء، الصرف الصحي، الغاز، الاتصالات، إشغال الطريق، التسجيل ونقل الملكية، صلاحية الإشغال، أمن وسلامة المبنى، اللاندسكيب) ليصل الإجمالي إلى ١٦٧ بندًا.</li>
+      <li>حرية كاملة: أضف وعدّل واحذف القوائم والبنود، وأعد تسميتها لتناسب مشروعك مهما كان نوعه.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>🗂️ خريطة جاهزة كاملة</h2>
+    <h2>✔️ نظام تعليم لا يخطئ</h2>
     <ul>
-      <li>١٣ قائمة رئيسية تضم ١٢٣ بندًا: استلام الأرض، الأقساط الخمسة، الرخصة، الحفر، المياه، الرووف، المصعد، المطابقة، تركيب العدادات.</li>
-      <li>حزمة إضافية اختيارية: ٩ قوائم مقترحة (الكهرباء، الصرف الصحي، الغاز، الاتصالات، إشغال الطريق، التسجيل ونقل الملكية، صلاحية الإشغال، أمن وسلامة المبنى، اللاندسكيب) ليصل المجموع إلى ١٦٧ بندًا.</li>
-      <li>حرية كاملة: أضف وعدّل واحذف القوائم والبنود كما تشاء، وبنود فرعية حتى ثلاثة مستويات.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>✔✘ نظام تعليم لا يخطئ</h2>
-    <ul>
-      <li>✔ عند القائمة الرئيسية: تُحتسب كل بنودها منجزة وتختفي عن عينيك.</li>
+      <li>علامة ✔ عند القائمة الرئيسية: تُحتسب كل بنودها منجزة وتختفي عن عينيك.</li>
       <li>✘: تفتح القائمة لتعليم كل بند على حدة — وبجانبهما أيقونة فتح 📂.</li>
       <li>⏳ حالة «قيد التنفيذ» بلون برتقالي لكل بند بدأ العمل فيه فعليًا — كما في خرائط المتابعة الحقيقية.</li>
       <li>شريط تقدّم مصغّر داخل كل قائمة يريك نسبة إنجازها من نظرة واحدة، وزر لإخفاء القوائم المنجزة لتتفرغ لما تبقى.</li>
-      <li>رسالة تأكيد قبل أي تعليم أو إضافة: لا لمسة خاطئة تدمّر عملك بعد اليوم.</li>
-      <li>حذف محمي بتأكيد مزدوج، وختم تلقائي بتاريخ إنجاز كل بند.</li>
+      <li><span class="gold">رسالة تأكيد قبل أي تعليم أو إضافة أو حذف</span> (والحذف بتأكيد مزدوج) — لا ضغطة خاطئة تدمّر مشروعك أبدًا.</li>
+      <li>شريط تقدّم عام ونسبة مئوية وخط زمني مرئي في الرئيسية، وتاريخ إنجاز يُختم تلقائيًا على كل بند يُنجَز.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>⏰ لا يفوتك موعد أبدًا</h2>
     <ul>
-      <li>تاريخ استحقاق لكل بند، وشارة حمراء «متأخر N يوم» تُحسب تلقائيًا.</li>
-      <li>لوحة «يستحق قريبًا» لما يحين خلال ٧ أيام، ولوحة انتباه تجمع المتأخر والمُعلَّم.</li>
-      <li>خط زمني مرئي لمراحل المشروع، وخطة «ما تبقى؟» مرتبة من الأهم إلى الأهم.</li>
+      <li>تاريخ استحقاق لكل بند، وشارة حمراء نابضة «متأخر N يوم» فور تجاوز الموعد.</li>
+      <li>لوحة «يستحق قريبًا» لما يحين موعده خلال ٧ أيام، ولوحة «تحتاج انتباه» تجمع المتأخر والمُعلَّم بخطأ في مكان واحد.</li>
+      <li>شاشة «خطة إنهاء المشروع»: ما تبقّى مرتبًا من الأشد تأخرًا إلى الأقرب استحقاقًا.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>📎 كل بند موثّق</h2>
     <ul>
-      <li>ملاحظة ورقم معاملة، صورة المستند مرفقة بالبند نفسه.</li>
-      <li>مبلغ البند مع إجماليات: المدفوع والمتبقي للمشروع كله.</li>
+      <li>ملاحظة مكتوبة وصورة مرفقة لكل بند (إيصال، محضر، تصريح…).</li>
+      <li>مبلغ البند، فيحسب التطبيق مجموع المصروفات وما تم وما تبقّى — في الرئيسية والتقرير وملخص الواتساب.</li>
       <li>مسؤول محدد لكل بند، وفلترة فورية لعرض بنود أي مسؤول.</li>
       <li>نسبة إنجاز كل مسؤول أمامك، وزر «تذكير عبر واتساب» يرسل له بنوده المتبقية جاهزة بضغطة واحدة.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>🏢 مشاريع متعددة… وتقارير احترافية</h2>
+    <h2>🏗️ مشاريع متعددة… وتقارير احترافية</h2>
     <ul>
+      <li>بيانات كل مشروع في الترويسة: الشركة، المشروع، العمارة، قطعة الأرض، الحي، المدينة.</li>
       <li>أنشئ مشروعًا جديدًا بضغطة، وتنقّل بين مشاريعك من «قائمة المشاريع» — كل مشروع مستقل تمامًا ببياناته وعلاماته.</li>
       <li>انسخ أي مشروع كاملًا (بالتقدم نفسه أو نسخة نظيفة) لمبنى جديد مشابه، وصدّر مشروعًا واحدًا أو استورده لمشاركته مع زميلك.</li>
-      <li>تقرير رسمي جاهز للطباعة والتوقيع، تصدير Excel، وملخص واتساب بضغطة واحدة.</li>
-      <li>بحث فوري في كل البنود، نسخة احتياطية كاملة واستعادة، ومزامنة سحابية اختيارية بكود فريق.</li>
-      <li>قفل اختياري برقم سري، خط كبير مريح للعين، ووضع ليلي.</li>
+      <li>تقرير رسمي جاهز للطباعة، وتصدير Excel، وملخص واتساب أنيق ترسله لإدارتك أو شركائك.</li>
+      <li>بحث فوري يصل لأي بند من كلمة واحدة.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>🔥 ثلاث طرق لتملك التطبيق… كما يناسبك</h2>
+    <h2>🔐 بياناتك في أمان… وبمتناولك دائمًا</h2>
     <ul>
-      <li>📌 <b>أضفه إلى شاشتك:</b> ثبّته على الشاشة الرئيسية لجوالك أو على سطح مكتب حاسوبك — يفتح بضغطة واحدة كأنه تطبيق مثبّت عندك.</li>
-      <li>✈️ <b>نسخة كاملة بلا إنترنت:</b> احصل على التطبيق كاملًا يعمل على جهازك بدون إنترنت نهائيًا — في الموقع، في السفر، في أي مكان… بياناتك عندك دائمًا.</li>
-      <li>☁️ <b>متزامن على كل أجهزتك:</b> فعّل المزامنة السحابية بكود فريقك، واعمل من الجوال والتابلت والحاسوب — بياناتك محدّثة أينما كنت ومن أي مكان.</li>
+      <li>حفظ تلقائي على جهازك — بلا حسابات وبلا اشتراكات.</li>
+      <li>نسخة احتياطية كاملة بضغطة واستعادتها في أي وقت، وقفل اختياري برقم سري.</li>
+      <li>مزامنة سحابية اختيارية بين أجهزتك برمز فريق خاص بك.</li>
+      <li>وضع ليلي وخط كبير لراحة العين.</li>
     </ul>
   </div>
 
-  <div class="cta">🚀 ابدأ مجانًا: ١٥ مرة فتح تجريبية كاملة المزايا — ثم فعّل نسختك نهائيًا بكود تفعيل من المالك</div>
+  <div class="card">
+    <h2>🔥 ثلاث طرق لتملك التطبيق كما يناسبك</h2>
+    <ul>
+      <li>📌 <b>أضفه إلى سطح المكتب أو الشاشة الرئيسية:</b> افتح الرابط من متصفحك واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» — يصير أيقونة دائمة تفتحه بضغطة واحدة كأي تطبيق مثبّت.</li>
+      <li>✈️ <b>احصل على التطبيق كاملًا يعمل بدون إنترنت:</b> نسخة ملف واحد كاملة تُفتح على جوالك أو حاسوبك في أي مكان — في الموقع، في الطائرة، حيث لا تصل الشبكة — بكل بياناتك ومميزاتك.</li>
+      <li>☁️ <b>أو متزامنًا على جميع أجهزتك من أي مكان:</b> فعّل المزامنة السحابية برمز فريقك الخاص، فترى نفس البيانات محدّثة على جوالك وحاسوبك وأي جهاز آخر — تبدأ من المكتب وتكمل من الموقع.</li>
+    </ul>
+  </div>
 
   <div class="linkbox">
     <div class="t">اضغط على الرابط التالي لفتح التطبيق مباشرة:</div>
@@ -129,10 +229,15 @@
     <div class="t" style="margin-top:8px;font-weight:800">📷 أو امسح الباركود بكاميرا جوالك لفتح التطبيق</div>
   </div>
 
+  <div class="cta">🎁 ابدأ مجانًا: ١٥ مرة فتح كاملة المميزات — ثم فعّل نسختك الدائمة بكود تفعيل واحد</div>
+
+  <p style="text-align:center;font-size:20.5px;line-height:1.9;color:#eafaf0">خريطة واحدة… ومشروعك كله تحت سيطرتك.<br>جرّبه في مشروعك القادم، ولن تعود للورق والملفات المتناثرة أبدًا.</p>
+
   <footer>
-    إعداد: أحمد فتحي أبو جبل<br>
-    للاستفسار والتفعيل: <span dir="ltr">00966561309994</span>
+    إعداد: <b>أحمد فتحي أبو جبل</b><br>
+    للتفعيل والاستفسار: <b>00966561309994</b> — اتصال أو واتساب
   </footer>
+
 </div>
 </body>
 </html>
